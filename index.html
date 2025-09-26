@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Portal</title>
+<style>
+  /* GENERAL RESET */
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+  body, html { height: 100%; }
+
+  /* BACKGROUND */
+  body {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.5s;
+  }
+
+  /* CARD CONTAINER */
+  .card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    padding: 30px 40px;
+    width: 350px;
+    text-align: center;
+    transition: all 0.5s;
+  }
+
+  /* LOGO */
+  .card img {
+    width: 100px; /* Adjust size if needed */
+    margin-bottom: 15px;
+  }
+
+  /* TITLE */
+  h1 { color: #333; margin-bottom: 20px; }
+
+  /* INPUT FIELDS */
+  input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    transition: 0.3s;
+  }
+  input:focus { border-color: #6a11cb; box-shadow: 0 0 5px rgba(106,17,203,0.5); outline:none; }
+
+  /* BUTTON */
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+  }
+  button:hover {
+    filter: brightness(1.1);
+  }
+
+  /* MESSAGE */
+  .message {
+    height: 20px;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  /* SEARCH PAGE */
+  .search-page { display: none; flex-direction: column; align-items: center; width: 100%; }
+  .search-page input {
+    width: 80%;
+    margin: 15px 0;
+    font-size: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+
+  .welcome-text { color: #fff; font-size: 20px; margin-bottom: 15px; }
+
+</style>
+</head>
+<body>
+
+<div class="card" id="loginCard">
+  <!-- Use your college logo here -->
+  <img src="LOGO.png" alt="College Logo">
+  <h1>College Login</h1>
+  <form id="loginForm">
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+    <div class="message" id="message"></div>
+  </form>
+</div>
+
+<div class="search-page" id="searchPage">
+  <div class="welcome-text" id="welcomeText"></div>
+  <input type="text" placeholder="Search..." id="searchInput">
+  <button onclick="logout()" style="width:150px; margin-top:10px;">Logout</button>
+</div>
+
+<script>
+  const DEMO_USERS = [
+    { username: 'student', password: 'student123', role: 'Student' },
+    { username: 'staff', password: 'staff123', role: 'Staff' }
+  ];
+
+  const loginForm = document.getElementById('loginForm');
+  const message = document.getElementById('message');
+  const loginCard = document.getElementById('loginCard');
+  const searchPage = document.getElementById('searchPage');
+  const welcomeText = document.getElementById('welcomeText');
+
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    const user = DEMO_USERS.find(u => u.username === username && u.password === password);
+
+    if(user){
+      message.style.color = 'green';
+      message.textContent = 'Login successful!';
+
+      // Transition to search page
+      loginCard.style.display = 'none';
+      document.body.style.background = '#2575fc';
+      searchPage.style.display = 'flex';
+      welcomeText.textContent = `Welcome, ${user.username} (${user.role})!`;
+
+    } else {
+      message.style.color = 'red';
+      message.textContent = 'Invalid username or password';
+    }
+  });
+
+  function logout(){
+    searchPage.style.display = 'none';
+    loginCard.style.display = 'block';
+    message.textContent = '';
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+    document.body.style.background = 'linear-gradient(135deg, #6a11cb, #2575fc)';
+  }
+</script>
+
+</body>
+</html>
